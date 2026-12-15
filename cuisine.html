@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuisine — Signature, Val d’Hydra</title>
+<meta name="claude:search" content="Écran cuisine (KDS) du restaurant Signature à Val d’Hydra. Liste les commandes à table avec notes, statuts et temps écoulé, sur fond crème et filets dorés.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF7F2;--card:#FFFDF9;--gold:#C5A059;--gold2:#B8860B;--ink:#2b2620;--mute:#6f6450;--line:#e6dcc8;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#FAF7F2;color:var(--ink);font:400 16px/1.5 var(--sans)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.btn{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:13px 26px;font-weight:600}
+.btn:hover{box-shadow:0 8px 22px rgba(184,134,11,.3)}
+.chip{flex:none;background:transparent;border:1px solid var(--gold);color:var(--mute);border-radius:999px;padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:#fff;font-weight:600}
+.price{color:var(--gold2);font-weight:600;white-space:nowrap}
+.toast{position:fixed;z-index:70;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-150%);background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:9px 20px;transition:transform .35s;font-size:14px;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kw{max-width:1200px;margin:0 auto;padding:18px 14px 60px}
+.kt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:16px;border-bottom:3px double var(--gold)}
+.kt h1{font:600 clamp(36px,6vw,54px)/1 var(--serif);margin:0}
+.kt p{margin:4px 0 0;color:var(--mute);font:italic 500 19px var(--serif)}
+.kb{display:flex;gap:8px;flex-wrap:wrap}
+.kg{border:1px solid var(--gold);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:500;text-decoration:none;color:var(--ink)}
+.kg:hover{background:var(--gold);}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.kn div{background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:12px 16px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--line)}
+.kn b{display:block;font:600 clamp(38px,7vw,54px)/1 var(--serif);color:var(--gold2)}
+.kn span{color:var(--mute)}
+.kfw{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.95);backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top,0px) + 10px) 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.kfw::-webkit-scrollbar{display:none}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:6px;align-items:start}
+.ko{background:var(--card);border:1px solid var(--gold);border-left:7px solid var(--gold);border-radius:6px;padding:16px 18px;display:grid;gap:12px}
+.ko.en_preparation{border-left-color:var(--gold2)}.ko.prete{border-left-color:var(--ink)}.ko.cloturee{border-left-color:var(--line);opacity:.72}
+.ko.late{box-shadow:0 0 0 2px rgba(155,44,29,.35)}
+.kh{display:flex;justify-content:space-between;gap:12px}
+.tb{font:600 clamp(32px,5vw,42px)/1 var(--serif);display:inline-block;border-bottom:3px solid var(--gold)}
+.km{color:var(--mute);font-size:14px;margin-top:6px}
+.ks{display:grid;justify-items:end;align-content:start;gap:5px;text-align:right}
+.pill{border:1px solid var(--gold2);color:#7a5a06;border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.en_preparation .pill{background:var(--gold2);color:#fff}.prete .pill{background:var(--ink);color:#fff;border-color:var(--ink)}.cloturee .pill{color:var(--mute);border-color:var(--line)}
+.el{font-size:14px;color:var(--mute)}
+.lt{color:#9b2c1d;font-weight:600;font-size:14px}
+.ki{list-style:none;margin:0;padding:12px 0 0;border-top:1px dotted var(--gold);display:grid;gap:12px}
+.ki li{display:flex;gap:12px;font-size:18px;line-height:1.3}
+.qy{font:600 26px/1 var(--serif);min-width:2.3ch;color:var(--gold2)}
+.nt{margin-top:6px;background:#F8EBC8;border:1px solid var(--gold2);border-radius:4px;padding:6px 10px;font-size:15px;font-weight:500}
+.kf{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px dotted var(--gold);padding-top:12px}
+.kf .price{font-size:20px}
+.kf .btn{padding:13px 20px;display:inline-flex;align-items:center;gap:8px}.btn.close{background:var(--ink);color:#fff}.btn.close:hover{background:#3d352b}.chip.arch{margin-left:auto;border-style:dashed}
+.ke{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0;font:italic 500 20px var(--serif)}
+.kx{display:block;margin:10px auto 0;background:none;border:0;text-decoration:underline dotted;color:var(--mute);font:400 14px var(--sans)}
+@media(max-width:520px){.kn{gap:6px}.kn div{padding:10px}}
+
+</style>
+</head>
+<body class="kds">
+<section id="vk" aria-label="Cuisine"><div class="kw">
+<div class="kt"><div><h1>Cuisine</h1><p>Signature — Val d’Hydra</p></div><div class="kb"><button class="kg" id="kr">Actualiser</button><a class="kg" href="index.html">Retour à la carte</a></div></div>
+<div class="kn"><div><b id="kc1">0</b><span>En attente</span></div><div><b id="kc2">0</b><span>En préparation</span></div><div><b id="kc3">0</b><span>Prêtes</span></div></div>
+<div class="kfw" id="kf"></div>
+<div class="kgrid" id="kl"></div>
+</div></section>
+
+<div class="toast" id="toast"></div>
+<script>
+const KEY="signature_orders_v1";
+const $=s=>document.querySelector(s);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" DA";
+let tt;function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1600)}
+/* ---- Cuisine (KDS) : vue #cuisine ---- */
+const ST=[["en_attente","En attente"],["en_preparation","En préparation"],["prete","Prête"],["cloturee","Clôturée"]];
+const SL=Object.fromEntries(ST);
+const NEXT={en_attente:["en_preparation","Commencer préparation","startedAt"],en_preparation:["prete","Marquer prête","readyAt"],prete:["cloturee","Terminer / Clôturer","closedAt"]};
+let kf="all",kmem=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm=d=>{const t=new Date(d);return isNaN(t)?"--:--":t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
+const mins=(a,b)=>Math.max(0,Math.floor((new Date(b)-new Date(a))/60000));
+const LOCK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="m9.5 15.5 1.7 1.7 3.3-3.4"/></svg>';
+function kLoad(){
+  try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a.map(o=>({...o,status:o.status=="servie"?"cloturee":SL[o.status]?o.status:"en_attente",closedAt:o.closedAt||o.servedAt})):[]}
+  catch(e){return kmem}
+}
+function kSave(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){kmem=a}}
+function kSeed(){
+  const now=Date.now(),iso=m=>new Date(now-m*60000).toISOString();
+  const mk=(id,table,c,status,items,x)=>{const it=items.map(i=>({name:i[0],price:i[1],qty:i[2],note:i[3]||""}));return {id,table,items:it,total:it.reduce((s,l)=>s+l.price*l.qty,0),status,createdAt:iso(c),...x}};
+  kSave([
+    mk("CMD-0001","Table 04",3,"en_attente",[["Entrecôte grillée",2800,1,"Saignant, sans sauce"],["Tagliatelles Alfredo",1900,2]]),
+    mk("CMD-0002","Table 12",24,"en_preparation",[["Burger Signature (Poulet pané)",1400,2,"Sans oignons, sauce curry"],["Salade César",1300,1]],{startedAt:iso(18)}),
+    mk("CMD-0003","Table 07",22,"prete",[["Paella Marina",3000,1],["Crevettes tempura",2000,1,"Supplément sauce"]],{startedAt:iso(16),readyAt:iso(3)}),
+    mk("CMD-0004","Table 01",46,"cloturee",[["Café Expresso",350,2],["Tiramisu",800,2]],{startedAt:iso(40),readyAt:iso(34),closedAt:iso(30)})
+  ]);
+  kRender();
+}
+function kRender(){
+  const all=kLoad(),now=Date.now(),n=s=>all.filter(o=>o.status==s).length;
+  $("#kc1").textContent=n("en_attente");$("#kc2").textContent=n("en_preparation");$("#kc3").textContent=n("prete");
+  const act=all.filter(o=>o.status!="cloturee").length;
+  $("#kf").innerHTML=[["all","Toutes",act],...ST.map(s=>[s[0],s[0]=="cloturee"?"Archivées":s[1],n(s[0])])].map(f=>`<button class="chip${f[0]=="cloturee"?" arch":""}" data-f="${f[0]}" aria-pressed="${kf==f[0]}">${f[1]} (${f[2]})</button>`).join("");
+  const rank={en_attente:0,en_preparation:1,prete:2,cloturee:3};
+  const list=all.filter(o=>kf=="all"?o.status!="cloturee":o.status==kf).sort((a,b)=>kf=="cloturee"?new Date(b.closedAt||0)-new Date(a.closedAt||0):rank[a.status]-rank[b.status]||new Date(a.createdAt)-new Date(b.createdAt));
+  if(!list.length){
+    $("#kl").innerHTML=`<div class="ke">${all.length?(kf=="all"?"Aucune commande active en cuisine.":kf=="cloturee"?"Aucune commande archivée.":"Aucune commande dans ce statut."):"Aucune commande pour le moment."}${all.length?"":'<button class="kx" id="kt">Charger des commandes de test</button>'}</div>`;return;
+  }
+  $("#kl").innerHTML=list.map(o=>{
+    const t0=new Date(o.createdAt),items=o.items||[];
+    const total=o.total??items.reduce((s,l)=>s+l.price*l.qty,0);
+    const el={en_attente:`Attente ${mins(t0,now)} min`,en_preparation:`En cuisine depuis ${mins(o.startedAt||o.createdAt,now)} min`,prete:`Prête depuis ${mins(o.readyAt||o.createdAt,now)} min`,cloturee:`Clôturée à ${hm(o.closedAt)} · ${mins(t0,o.closedAt||now)} min au total`}[o.status];
+    const late=(o.status=="en_attente"||o.status=="en_preparation")&&mins(t0,now)>=20,nx=NEXT[o.status];
+    return `<article class="ko ${o.status}${late?" late":""}"><div class="kh"><div><div class="tb">${esc(o.table)}</div><div class="km">${esc(o.id)} · Arrivée ${hm(o.createdAt)}</div></div><div class="ks"><span class="pill">${SL[o.status]}</span><span class="el">${el}</span>${late?'<span class="lt">En retard</span>':""}</div></div>
+<ul class="ki">${items.map(l=>`<li><span class="qy">${esc(l.qty)}×</span><div><b>${esc(l.name)}</b>${l.note?`<div class="nt"><strong>Note :</strong> ${esc(l.note)}</div>`:""}</div></li>`).join("")}</ul>
+<div class="kf"><span class="price">${fmt(total)}</span>${nx?`<button class="btn${nx[0]=="cloturee"?" close":""}" data-id="${esc(o.id)}">${nx[0]=="cloturee"?LOCK:""}${nx[1]}</button>`:`<span class="el">Archivée</span>`}</div></article>`;
+  }).join("");
+}
+$("#kl").onclick=e=>{
+  if(e.target.id=="kt")return kSeed();
+  const b=e.target.closest("button[data-id]");if(!b)return;
+  const all=kLoad(),o=all.find(x=>x.id==b.dataset.id);if(!o||!NEXT[o.status])return;
+  const nx=NEXT[o.status];o.status=nx[0];o[nx[2]]=new Date().toISOString();
+  kSave(all);kRender();if(nx[0]=="cloturee")toast(o.id+" clôturée et archivée");
+};
+$("#kf").onclick=e=>{const b=e.target.closest(".chip");if(b){kf=b.dataset.f;kRender()}};
+$("#kr").onclick=()=>{kRender();toast("Commandes actualisées")};
+window.addEventListener("storage",e=>{if((e.key==KEY||e.key===null)&&document.body.classList.contains("kds"))kRender()});
+setInterval(()=>{if(document.body.classList.contains("kds"))kRender()},20000);
+
+kRender();
+</script>
+</body>
+</html>
